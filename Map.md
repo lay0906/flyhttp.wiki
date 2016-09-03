@@ -46,3 +46,13 @@ A b = realloc(a,..);
 经过上述分析，我们的哈希表选择Refrence semantic进行数据传递，load factor = 0.75, 扩容方式为malloc(因为还需要rehash，选择realloc没有优势)，既然不能使用realloc，所以选择growth factor = 1.5, initial size = 10.
 
 ##Rehash
+假设a,b,c三个元素插入按顺序插入到哈希表，并且假设他们的hash值是一样的，那么根据前向插入原则，他们的顺序为
+hash[ids]->c->b->a
+
+若此时进行rehash，再次假设扩容后他们的哈希值仍然一样，那么若采用顺序读取并插入的后将得到：
+hash[ids]->a->b->c
+
+这样的结果并不符合我们的要求。若能保持原来的顺序，可以提高缓存的命中率（需要验证）。
+
+##内存释放
+当mapRm("a")或者再次mapPut("a","a")，都需要free(entry->value)。容器内的free很可能造成double free或者指针悬垂。同时，若对栈上的对象进行free的话将会出现segment fault.，所以这需要在使用的时候非常小心才行。后续可以采用引用计数解决。
