@@ -55,4 +55,4 @@ hash[ids]->a->b->c
 这样的结果并不符合我们的要求。若能保持原来的顺序，可以提高缓存的命中率（需要验证）。
 
 ##内存释放
-当mapRm("a")或者再次mapPut("a","a")，都需要free(entry->value)。容器内的free很可能造成double free或者指针悬垂。同时，若对栈上的对象进行free的话将会出现segment fault.，所以这需要在使用的时候非常小心才行。后续可以采用引用计数解决。
+当mapRm("a")或者再次mapPut("a","a")，都需要free(entry->value)。容器内的free很可能造成double free或者指针悬垂。同时，若对栈上的对象进行free的话将会出现segment fault.，所以这需要在使用的时候非常小心才行。这也是STL采用Value semantic的原因之一吧。后续可以采用引用计数解决。
