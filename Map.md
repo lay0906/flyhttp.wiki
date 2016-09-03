@@ -25,7 +25,7 @@ typedef struct map_s{
 
 当确实需要扩容时，那么一次扩充多大容量呢？ 我们定义增长因子(grow facotr)为：
 
-![](http://www.forkosh.com/mathtex.cgi?$grow-factor=newsize/size)
+![](http://www.forkosh.com/mathtex.cgi?$growth-factor=newsize/size)
 
 由算法导论17章平摊分析可得当`growth-factor>1`时，插入的平均复杂度为`O(1)`。
 
