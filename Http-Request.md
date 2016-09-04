@@ -23,7 +23,7 @@ Request = Request-Line
 ```
 Rquest-Line = Method SP Request-URI SP HTTP-Version CRLF 
 ```
-Method:
+Method(大小写敏感):
 ```
 Method = "GET" | "POST" | "DELETE" | .. | extendsion-method
 extendsion-method = token　　#其实就是自定义方法
