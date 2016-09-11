@@ -45,3 +45,6 @@ Request-URI = "*" | absoluteURI | abs_path | authority
 ```
 异常处理：
 * 如果请求中的Host在服务器上不合法，则返回400 (Bad Request)
+
+###DFS
+BNF可以用有限自动机（DFS）解析
